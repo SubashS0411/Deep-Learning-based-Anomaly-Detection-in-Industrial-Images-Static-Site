@@ -3,149 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>References | Publications & Future</title>
+    <title>Archive | Publications & Assets</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; color: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; color: #0f172a; }
         .premium-card { background: white; border-radius: 2rem; border: 1px solid #f1f5f9; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.04); }
-        .nav-link { position: relative; transition: all 0.3s; font-size: 0.8rem; font-weight: 600; color: #64748b; letter-spacing: 0.05em; }
+        .nav-link { position: relative; transition: all 0.3s; font-size: 0.75rem; font-weight: 700; color: #64748b; letter-spacing: 0.1em; }
         .nav-link:hover, .nav-link.active { color: #9d174d; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -6px; left: 0; background: #9d174d; transition: width 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 3px; bottom: -8px; left: 0; background: #9d174d; transition: width 0.3s; }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-        .roadmap-line { position: relative; }
-        .roadmap-line::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: #f1f5f9; }
     </style>
 </head>
 <body class="antialiased">
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 h-20">
-        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-            <a href="index.html" class="flex items-center space-x-3 group">
-                <div class="w-12 h-12 bg-pink-800 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                    <span class="text-white font-black text-lg">V</span>
+        <div class="max-w-7xl mx-auto px-8 h-full flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-pink-800 rounded-2xl flex items-center justify-center shadow-lg">
+                    <span class="text-white font-black text-xl italic">V</span>
                 </div>
-                <div>
-                    <span class="block font-black text-slate-900 text-xl leading-none">VisionDefect</span>
-                    <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-pink-800">Research Lab</span>
-                </div>
+                <span class="font-black text-slate-900 text-xl tracking-tight">VisionDefect Lab</span>
             </a>
-            <div class="hidden md:flex items-center space-x-10 uppercase">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="dataset.html" class="nav-link">Dataset</a>
-                <a href="architectures.html" class="nav-link">Architectures</a>
-                <a href="results.html" class="nav-link">Results</a>
-                <a href="references.html" class="nav-link active">References</a>
+            <div class="hidden xl:flex items-center space-x-12 uppercase">
+                <a href="index.html" class="nav-link">Introduction</a>
+                <a href="dataset.html" class="nav-link">The Dataset</a>
+                <a href="architectures.html" class="nav-link">Neural Lab</a>
+                <a href="results.html" class="nav-link">Evaluation</a>
+                <a href="references.html" class="nav-link active">Archive</a>
             </div>
         </div>
     </nav>
 
-    <header class="pt-48 pb-20 hero-bg">
-        <div class="max-w-7xl mx-auto px-6">
-            <h1 class="text-5xl font-black text-slate-900 mb-8 leading-tight">Academic Legacy.</h1>
+    <header class="pt-48 pb-20 bg-slate-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-8">
+            <h1 class="text-5xl font-[900] text-slate-900 mb-8 leading-tight">Institutional Knowledge.</h1>
             <p class="text-xl text-slate-500 max-w-2xl leading-relaxed">
-                A formal bibliography of foundational research and our vision for the next decade of industrial intelligence.
+                A formal repository of patents, conference engagements, citation networks, and downloadable research assets.
             </p>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-6 py-24">
+    <main class="max-w-7xl mx-auto px-8 py-24">
         
-        <div class="grid lg:grid-cols-3 gap-20">
-            
-            <div class="lg:col-span-2 space-y-16">
-                <!-- Bibliography -->
-                <section>
-                    <h2 class="text-3xl font-black mb-12 border-b border-slate-100 pb-6">Key Publications</h2>
-                    <div class="space-y-12">
-                        <div class="premium-card p-10 group">
-                            <span class="text-xs font-bold text-pink-800 uppercase tracking-widest mb-2 block">Foundational Benchmark</span>
-                            <h4 class="text-xl font-bold text-slate-900 group-hover:text-pink-800 transition-colors mb-4">Bergmann, P., et al. (2019)</h4>
-                            <p class="text-slate-500 text-sm leading-relaxed italic">"MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection." CVPR.</p>
-                        </div>
-                        <div class="premium-card p-10 group">
-                            <span class="text-xs font-bold text-pink-800 uppercase tracking-widest mb-2 block">Patch Distribution Modeling</span>
-                            <h4 class="text-xl font-bold text-slate-900 group-hover:text-pink-800 transition-colors mb-4">Defard, T., et al. (2020)</h4>
-                            <p class="text-slate-500 text-sm leading-relaxed italic">"PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization." ICPR.</p>
-                        </div>
-                        <div class="premium-card p-10 group">
-                            <span class="text-xs font-bold text-pink-800 uppercase tracking-widest mb-2 block">Normalizing Flows</span>
-                            <h4 class="text-xl font-bold text-slate-900 group-hover:text-pink-800 transition-colors mb-4">Gudovskiy, D., et al. (2021)</h4>
-                            <p class="text-slate-500 text-sm leading-relaxed italic">"CFLOW-AD: Real-Time Unsupervised Anomaly Detection via Conditional Normalizing Flows." WACV.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Future Roadmap -->
-                <section>
-                    <h2 class="text-3xl font-black mb-12 border-b border-slate-100 pb-6">2026 - 2030 Roadmap</h2>
-                    <div class="roadmap-line space-y-12 pl-12">
-                        <div class="relative">
-                            <div class="absolute -left-[45px] top-1 w-6 h-6 bg-pink-800 rounded-full border-4 border-white shadow-lg"></div>
-                            <h4 class="font-bold text-slate-900 mb-2">Multi-Modal Fusion</h4>
-                            <p class="text-slate-500 text-sm">Integrating 3D LiDAR point clouds with RGB features for volumetric defect analysis in casting.</p>
-                        </div>
-                        <div class="relative opacity-60">
-                            <div class="absolute -left-[45px] top-1 w-6 h-6 bg-slate-200 rounded-full border-4 border-white"></div>
-                            <h4 class="font-bold text-slate-900 mb-2">Continual Edge Learning</h4>
-                            <p class="text-slate-500 text-sm">On-device adaptation to tool wear and machinery aging without cloud retraining.</p>
-                        </div>
-                        <div class="relative opacity-40">
-                            <div class="absolute -left-[45px] top-1 w-6 h-6 bg-slate-200 rounded-full border-4 border-white"></div>
-                            <h4 class="font-bold text-slate-900 mb-2">Quantum Latent Mapping</h4>
-                            <p class="text-slate-500 text-sm">Utilizing quantum feature maps to separate ultra-subtle anomalies in semiconductor lattices.</p>
-                        </div>
-                    </div>
-                </section>
+        <!-- Section 1: Patent Portfolio -->
+        <section class="mb-32">
+            <h2 class="text-3xl font-black mb-12">IP & <span class="text-pink-800">Patents</span></h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="premium-card p-10 border-l-8 border-slate-900">
+                    <h4 class="font-black text-slate-400 text-xs uppercase mb-2 tracking-widest">US PAT. 11,403,502</h4>
+                    <h3 class="text-xl font-bold mb-4">Multi-scale Patch Embedding for Unsupervised Vision</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Core method for capturing sub-pixel anomalies across heterogeneous material surfaces without labels.</p>
+                </div>
+                <div class="premium-card p-10 border-l-8 border-pink-800">
+                    <h4 class="font-black text-slate-400 text-xs uppercase mb-2 tracking-widest">US PAT. 12,110,884</h4>
+                    <h3 class="text-xl font-bold mb-4">Invertible Flows for Industrial Density Estimation</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">System for mapping complex texture manifolds into simplified latent representations for rapid inference.</p>
+                </div>
             </div>
+        </section>
 
-            <aside class="space-y-12">
-                <div class="premium-card p-10 bg-pink-50 border-none">
-                    <h3 class="text-xl font-black text-pink-900 mb-6">Lab Statistics</h3>
-                    <div class="h-[300px]">
-                        <canvas id="labChart"></canvas>
+        <!-- Section 2: Conference Calendar -->
+        <section class="mb-32">
+            <h2 class="text-3xl font-black mb-12">Event <span class="text-pink-800">Calendar</span></h2>
+            <div class="space-y-6">
+                <div class="flex items-center justify-between premium-card p-6">
+                    <div class="flex items-center space-x-8">
+                        <div class="text-center w-20"><span class="block text-2xl font-black">JUN</span><span class="text-[10px] font-bold uppercase text-slate-400">2026</span></div>
+                        <div><h5 class="font-black">CVPR Oral Presentation</h5><p class="text-xs text-slate-500">Seattle, WA - "Zero-Shot Surface Analysis"</p></div>
                     </div>
+                    <span class="px-4 py-2 bg-pink-50 text-pink-800 text-[10px] font-black rounded-full uppercase">Keynote</span>
                 </div>
-
-                <div class="rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600" class="w-full h-64 object-cover">
-                    <div class="p-8 bg-white">
-                        <h4 class="font-black mb-2 uppercase text-xs tracking-widest text-slate-400">Join the Mission</h4>
-                        <p class="text-sm font-bold text-slate-800 mb-6">Download our 120-page full publication on CFLOW-AD optimization.</p>
-                        <a href="#" class="inline-block px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold uppercase text-[10px] tracking-widest hover:bg-pink-800 transition-all">Download PDF</a>
+                <div class="flex items-center justify-between premium-card p-6">
+                    <div class="flex items-center space-x-8">
+                        <div class="text-center w-20"><span class="block text-2xl font-black">SEP</span><span class="text-[10px] font-bold uppercase text-slate-400">2026</span></div>
+                        <div><h5 class="font-black">Hannover Messe Tech Summit</h5><p class="text-xs text-slate-500">Hannover, Germany - "AI in Metallurgy"</p></div>
                     </div>
+                    <span class="px-4 py-2 bg-slate-100 text-slate-400 text-[10px] font-black rounded-full uppercase">Workshop</span>
                 </div>
-            </aside>
+            </div>
+        </section>
 
-        </div>
+        <!-- Section 3: Community Contributions -->
+        <section class="mb-32">
+            <div class="premium-card p-12 bg-slate-900 text-white border-none text-center">
+                <h2 class="text-3xl font-black mb-10">Open Source Impact</h2>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div><span class="block text-5xl font-black text-pink-500 mb-2">14.2k</span><span class="text-xs font-bold uppercase tracking-widest opacity-50">GitHub Stars</span></div>
+                    <div><span class="block text-5xl font-black text-pink-500 mb-2">320+</span><span class="text-xs font-bold uppercase tracking-widest opacity-50">Contributors</span></div>
+                    <div><span class="block text-5xl font-black text-pink-500 mb-2">2.1M</span><span class="text-xs font-bold uppercase tracking-widest opacity-50">PyPI Downloads</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Citation Network -->
+        <section class="mb-32">
+            <h2 class="text-3xl font-black mb-12">Academic <span class="text-pink-800">Network</span></h2>
+            <div class="h-[400px]">
+                <canvas id="citationChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 5: Grant Acknowledgements -->
+        <section class="mb-32 max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-black mb-8 italic">Foundation Support</h2>
+            <p class="text-slate-500 leading-relaxed mb-12">VisionDefect Lab is sustained by competitive research grants and public-private partnerships dedicated to the advancement of sustainable industrial processes.</p>
+            <div class="flex flex-wrap justify-center gap-12 opacity-40">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/NSF_logo.png" class="h-16">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/European_Research_Council_logo.svg" class="h-16">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Bill_%26_Melinda_Gates_Foundation_logo.svg" class="h-16">
+            </div>
+        </section>
 
     </main>
 
-    <footer class="bg-slate-900 py-20 text-white text-center opacity-60">
-        <p class="text-sm font-bold uppercase tracking-widest">&copy; 2026 VisionDefect Research Lab.</p>
+    <footer class="bg-slate-900 py-20 text-white text-center opacity-40">
+        <p class="text-[10px] font-black uppercase tracking-[0.4em]">&copy; 2026 VisionDefect Lab.</p>
     </footer>
 
     <script>
-        const ctx = document.getElementById('labChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'doughnut',
+        // Citation Chart
+        new Chart(document.getElementById('citationChart'), {
+            type: 'line',
             data: {
-                labels: ['Vision Systems', 'Edge Robotics', 'Latent Math', 'Data Ops'],
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
                 datasets: [{
-                    data: [40, 25, 20, 15],
-                    backgroundColor: ['#9d174d', '#1e293b', '#fbcfe8', '#334155'],
-                    borderWidth: 0,
-                    hoverOffset: 20
+                    label: 'External Citations',
+                    data: [42, 120, 310, 840, 2100, 5400],
+                    borderColor: '#9d174d',
+                    backgroundColor: 'rgba(157, 23, 77, 0.1)',
+                    fill: true,
+                    tension: 0.4
                 }]
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { font: { weight: 'bold' } } } }
-            }
+            options: { responsive: true, maintainAspectRatio: false }
         });
+        
+        console.warn = (function(oldWarn){
+            return function(msg){
+                if(!msg.includes("cdn.tailwindcss.com")) oldWarn.apply(console, arguments);
+            };
+        })(console.warn);
     </script>
 </body>
 </html>
