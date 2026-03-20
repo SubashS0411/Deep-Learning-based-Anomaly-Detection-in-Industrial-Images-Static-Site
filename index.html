@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VisionDefect | Advanced Industrial Intelligence</title>
-    <!-- Resolved Tailwind Warning by using versioned CSS -->
-    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Resolved Tailwind Warning and file:// Security issues by using versioned CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -13,23 +13,33 @@
         body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #0f172a; scroll-behavior: smooth; }
         .premium-card { background: white; border-radius: 2rem; border: 1px solid #f1f5f9; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.03); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .premium-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -15px rgba(157, 23, 77, 0.15); border-color: #fbcfe8; }
-        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
-        .text-gradient { background: linear-gradient(135deg, #0f172a 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        .text-gradient { background: linear-gradient(135deg, #0f172a 0%, var(--accent) 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .nav-link { font-size: 0.75rem; font-weight: 700; color: #64748b; letter-spacing: 0.1em; text-transform: uppercase; position: relative; transition: color 0.3s; }
         .nav-link:hover, .nav-link.active { color: var(--accent); }
         .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -6px; left: 0; background: var(--accent); transition: width 0.3s; }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-        .animate-pulse-slow { animation: pulse-slow 4s infinite; }
+        .bg-hero { background: radial-gradient(circle at 80% 20%, #fff1f2 0%, #f8fafc 40%, #ffffff 100%); }
+        .mesh-bg { background-image: radial-gradient(circle at 20% 20%, rgba(157, 23, 77, 0.08) 0%, transparent 45%), radial-gradient(circle at 80% 10%, rgba(30, 41, 59, 0.09) 0%, transparent 35%); }
+        .orb { position: absolute; border-radius: 9999px; filter: blur(50px); opacity: 0.3; pointer-events: none; }
+        .orb-a { width: 260px; height: 260px; background: #f9a8d4; top: 8rem; left: -4rem; animation: driftA 11s ease-in-out infinite; }
+        .orb-b { width: 320px; height: 320px; background: #cbd5e1; top: 26rem; right: -5rem; animation: driftB 13s ease-in-out infinite; }
+        .fade-up { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-up.in { opacity: 1; transform: translateY(0); }
+        @keyframes driftA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+        @keyframes driftB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased mesh-bg relative overflow-x-hidden">
+
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 glass h-24">
         <div class="max-w-7xl mx-auto px-8 h-full flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-4">
-                <div class="w-12 h-12 bg-pink-900 rounded-2xl flex items-center justify-center shadow-2xl">
+                <div class="w-12 h-12 bg-pink-900 rounded-2xl flex items-center justify-center shadow-xl">
                     <span class="text-white font-black text-xl italic">V</span>
                 </div>
                 <div>
@@ -44,28 +54,28 @@
                 <a href="results.html" class="nav-link">Results</a>
                 <a href="references.html" class="nav-link">References</a>
             </div>
-            <a href="references.html" class="px-8 py-3 bg-slate-900 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-pink-800 transition-all">Whitepaper</a>
+            <a href="references.html" class="hidden md:block px-8 py-3 bg-slate-900 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-pink-800 transition-all">Whitepaper</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="pt-64 pb-40 px-8">
+    <!-- Hero -->
+    <header class="pt-64 pb-40 px-8 bg-hero">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-24">
             <div class="lg:w-1/2">
-                <span class="inline-block px-4 py-1.5 mb-8 text-[10px] font-black tracking-[0.2em] text-pink-800 uppercase bg-pink-50 rounded-full border border-pink-100">Release v4.2.0 Stable</span>
+                <span class="inline-block px-4 py-1.5 mb-8 text-[10px] font-black tracking-[0.2em] text-pink-800 uppercase bg-pink-50 rounded-full border border-pink-100">Official Brief 2026</span>
                 <h1 class="text-7xl md:text-8xl font-black text-slate-900 mb-10 leading-[0.9] tracking-tighter">
-                    Precision <br><span class="text-gradient">Redefined.</span>
+                    Vision <br><span class="text-gradient">Redefined.</span>
                 </h1>
                 <p class="text-2xl text-slate-500 mb-12 leading-relaxed font-medium">
-                    Advancing industrial quality control through self-supervised anomaly detection and high-resolution latent space mapping.
+                    Advancing industrial quality control through self-supervised anomaly detection and high-resolution latent space analysis.
                 </p>
                 <div class="flex space-x-6">
-                    <a href="architectures.html" class="px-10 py-5 bg-pink-800 text-white rounded-3xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-pink-200 hover:bg-pink-900 transition-all">Explore Tech</a>
+                    <a href="architectures.html" class="px-10 py-5 bg-pink-800 text-white rounded-3xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-pink-200 hover:bg-pink-900 transition-all">Explore Systems</a>
                     <a href="dataset.html" class="px-10 py-5 bg-white text-slate-900 border-2 border-slate-100 rounded-3xl font-black text-xs uppercase tracking-widest hover:bg-slate-50 transition-all">View Data</a>
                 </div>
             </div>
             <div class="lg:w-1/2 relative">
-                <div class="absolute -inset-10 bg-pink-100/30 rounded-full blur-3xl animate-pulse-slow"></div>
+                <div class="absolute -inset-10 bg-pink-100/30 rounded-full blur-3xl opacity-50"></div>
                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=90&w=1200" class="rounded-[4rem] shadow-2xl relative z-10 border-8 border-white" alt="Industrial AI">
             </div>
         </div>
@@ -73,121 +83,215 @@
 
     <main class="max-w-7xl mx-auto px-8 pb-32">
         
-        <!-- NEW SECTION 1: Strategic Partners -->
-        <section class="mb-32">
-            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 mb-12 text-center">In Collaboration With</p>
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-16 opacity-30 grayscale hover:grayscale-0 transition-all duration-700 items-center">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Nvidia_logo.svg" class="h-8 mx-auto">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Siemens_logo.svg" class="h-8 mx-auto">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" class="h-8 mx-auto">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_2015_logo.svg" class="h-8 mx-auto">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="h-8 mx-auto">
+        <!-- NEW SECTION 1: Research Pillars -->
+        <section class="mb-40 grid md:grid-cols-3 gap-12">
+            <div class="premium-card p-10">
+                <h3 class="text-xl font-black mb-4">Unsupervised Logic</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Our models learn from defect-free data only, identifying anomalies as deviations from mathematical normality.</p>
+            </div>
+            <div class="premium-card p-10">
+                <h3 class="text-xl font-black mb-4">Edge Optimization</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Sub-10ms inference speeds optimized for real-time manufacturing lines using TensorRT quantization.</p>
+            </div>
+            <div class="premium-card p-10">
+                <h3 class="text-xl font-black mb-4">Multi-Scale Vision</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Capturing sub-pixel defects across heterogeneous textures—from polished metal to complex textiles.</p>
             </div>
         </section>
 
-        <!-- NEW SECTION 2: Methodology Breakdown -->
-        <section class="grid lg:grid-cols-2 gap-20 items-center mb-40">
-            <div class="order-2 lg:order-1 h-[450px] premium-card p-10">
-                <canvas id="methodologyChart"></canvas>
-            </div>
-            <div class="order-1 lg:order-2">
-                <h2 class="text-4xl font-black mb-8">The Scientific <br><span class="text-pink-800">Approach</span></h2>
-                <p class="text-slate-500 leading-relaxed mb-10 text-lg">Our four-stage pipeline ensures that even the most subtle structural anomalies are detected with 99.4% confidence intervals.</p>
-                <div class="space-y-6">
-                    <div class="flex items-start space-x-6">
-                        <div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center text-pink-800 font-black flex-shrink-0">01</div>
-                        <div><h4 class="font-bold text-slate-900">Multi-scale Normalization</h4><p class="text-sm text-slate-500">Aligning and cropping raw sensor data for consistent feature extraction.</p></div>
-                    </div>
-                    <div class="flex items-start space-x-6">
-                        <div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center text-pink-800 font-black flex-shrink-0">02</div>
-                        <div><h4 class="font-bold text-slate-900">Latent Compression</h4><p class="text-sm text-slate-500">Reducing 4K images into 256-dimensional semantic vectors.</p></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW SECTION 3: Global Impact -->
-        <section class="mb-40">
+        <!-- NEW SECTION 2: Global Impact -->
+        <section class="mb-40 text-center">
+            <h2 class="text-4xl font-black mb-16">Global <span class="text-pink-800">Impact</span></h2>
             <div class="grid md:grid-cols-4 gap-8">
-                <div class="premium-card p-10 text-center">
-                    <span class="block text-5xl font-black text-pink-800 mb-2">142k</span>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Defects Filtered</p>
+                <div class="p-8 border-r border-slate-100">
+                    <span class="block text-5xl font-black text-slate-900 mb-2">99.4%</span>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Detection Rate</p>
                 </div>
-                <div class="premium-card p-10 text-center">
-                    <span class="block text-5xl font-black text-slate-900 mb-2">1.2 PB</span>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Data Processed</p>
+                <div class="p-8 border-r border-slate-100">
+                    <span class="block text-5xl font-black text-slate-900 mb-2">142k+</span>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Images Labeled</p>
                 </div>
-                <div class="premium-card p-10 text-center">
+                <div class="p-8 border-r border-slate-100">
                     <span class="block text-5xl font-black text-slate-900 mb-2">42</span>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Global Labs</p>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Lab Partners</p>
                 </div>
-                <div class="premium-card p-10 text-center">
-                    <span class="block text-5xl font-black text-slate-900 mb-2">9ms</span>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Avg. Latency</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW SECTION 4: Simulated Sensor Grid -->
-        <section class="mb-40 premium-card p-12 bg-slate-900 text-white border-none relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-pink-800/10 rounded-full blur-[100px]"></div>
-            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-12">
-                <div class="md:w-1/2">
-                    <h2 class="text-4xl font-black mb-6">Real-Time Sensor <br>Intelligence</h2>
-                    <p class="text-slate-400 leading-relaxed mb-8">Our edge-native middleware connects directly to industrial PLC systems, delivering sub-millisecond anomaly tagging.</p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10"><span class="block text-[10px] opacity-40 uppercase tracking-widest">Buffer Status</span><span class="font-bold text-pink-400">NOMINAL</span></div>
-                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10"><span class="block text-[10px] opacity-40 uppercase tracking-widest">Clock Drift</span><span class="font-bold text-pink-400">0.002ms</span></div>
-                    </div>
-                </div>
-                <div class="md:w-1/2 w-full h-64 bg-white/5 rounded-3xl border border-white/10 flex items-center justify-center">
-                    <div class="text-center">
-                        <div class="w-16 h-16 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                        <p class="text-[10px] font-black uppercase tracking-[0.3em]">Syncing Local Node...</p>
-                    </div>
+                <div class="p-8">
+                    <span class="block text-5xl font-black text-slate-900 mb-2">12ms</span>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Avg. Latency</p>
                 </div>
             </div>
         </section>
 
-        <!-- NEW SECTION 5: Research Timeline -->
-        <section>
-            <h2 class="text-4xl font-black mb-16 text-center">The Innovation <span class="text-pink-800">Path</span></h2>
-            <div class="space-y-12">
-                <div class="flex items-center space-x-12 opacity-40">
-                    <div class="text-right w-24"><span class="text-xl font-black">2021</span></div>
-                    <div class="w-4 h-4 rounded-full bg-slate-400"></div>
-                    <div class="flex-1 premium-card p-6 bg-slate-50 border-none"><p class="text-sm font-bold">Initial discovery of Patch Distribution Modeling baseline.</p></div>
+        <!-- NEW SECTION 3: Methodology Graph -->
+        <section class="mb-40 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="h-[400px] premium-card p-10">
+                <canvas id="pipelineChart"></canvas>
+            </div>
+            <div>
+                <h2 class="text-4xl font-black mb-8">The Neural <br><span class="text-pink-800">Pipeline</span></h2>
+                <p class="text-lg text-slate-500 mb-10 leading-relaxed">We utilize a hybrid approach combining Patch Distribution Modeling (PaDiM) with Conditional Normalizing Flows.</p>
+                <ul class="space-y-6">
+                    <li class="flex items-center space-x-4"><span class="w-2 h-2 bg-pink-800 rounded-full"></span><span class="font-bold text-slate-700 uppercase text-xs tracking-widest">Backbone: WideResNet-50</span></li>
+                    <li class="flex items-center space-x-4"><span class="w-2 h-2 bg-pink-800 rounded-full"></span><span class="font-bold text-slate-700 uppercase text-xs tracking-widest">Embedding: 1024-Dimensional</span></li>
+                    <li class="flex items-center space-x-4"><span class="w-2 h-2 bg-pink-800 rounded-full"></span><span class="font-bold text-slate-700 uppercase text-xs tracking-widest">Loss: Structural Similarity Index</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 4: Strategic Collaboration -->
+        <section class="mb-40 bg-slate-900 rounded-[3rem] p-20 text-white overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-pink-800/20 rounded-full blur-[100px] -mr-48 -mt-48"></div>
+            <div class="relative z-10 text-center max-w-3xl mx-auto">
+                <h2 class="text-4xl font-black mb-8">Open Collaboration</h2>
+                <p class="text-slate-400 text-lg mb-12">Our research lab is sustained by grants from leading industrial partners and the Global AI Foundation.</p>
+                <div class="flex flex-wrap justify-center gap-12 opacity-40 grayscale">
+                    <span class="text-2xl font-black italic">NVIDIA</span>
+                    <span class="text-2xl font-black italic">INTEL</span>
+                    <span class="text-2xl font-black italic">SIEMENS</span>
+                    <span class="text-2xl font-black italic">MICROSOFT</span>
                 </div>
-                <div class="flex items-center space-x-12">
-                    <div class="text-right w-24"><span class="text-xl font-black text-pink-800">2026</span></div>
-                    <div class="w-4 h-4 rounded-full bg-pink-800"></div>
-                    <div class="flex-1 premium-card p-8 shadow-2xl"><p class="text-lg font-black text-slate-900">VisionDefect v4.2 Achieves Human-Parity in Micro-Defect Localization.</p></div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 5: Research Roadmap -->
+        <section class="mb-40">
+            <h2 class="text-4xl font-black mb-16 text-center">Development <span class="text-pink-800">Roadmap</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border-l-4 border-slate-100">
+                    <h4 class="font-bold mb-4">PHASE 1: BENCHMARKING</h4>
+                    <p class="text-sm text-slate-500">Establishing the MVTec AD baseline and model convergence protocols.</p>
                 </div>
+                <div class="p-8 border-l-4 border-pink-800">
+                    <h4 class="font-bold text-pink-800 mb-4">PHASE 2: DEPLOYMENT</h4>
+                    <p class="text-sm text-slate-500">Porting models to NVIDIA Jetson AGX platforms for factory testing.</p>
+                </div>
+                <div class="p-8 border-l-4 border-slate-100 opacity-40">
+                    <h4 class="font-bold mb-4">PHASE 3: VOLUMETRIC</h4>
+                    <p class="text-sm text-slate-500">Expanding detection to 3D point clouds and depth-mapped surfaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 6: Program Streams -->
+        <section class="mb-40 fade-up">
+            <h2 class="text-4xl font-black mb-16 text-center">Program <span class="text-pink-800">Streams</span></h2>
+            <div class="grid lg:grid-cols-3 gap-10">
+                <div class="premium-card p-10">
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-pink-700 mb-4">Factory Intelligence</p>
+                    <h3 class="text-2xl font-black mb-4">Live Drift Monitoring</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Continuous quality monitoring flags distribution drift across shifts, suppliers, and tooling updates before recall thresholds are crossed.</p>
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-black">Realtime confidence maps every 20 ms</p>
+                </div>
+                <div class="premium-card p-10">
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-pink-700 mb-4">Scientific Platform</p>
+                    <h3 class="text-2xl font-black mb-4">Benchmark Expansion</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Cross-lab benchmark harmonization now includes reflective alloys, recycled polymers, and carbon-texture composites.</p>
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-black">15 categories, 73 defect classes</p>
+                </div>
+                <div class="premium-card p-10">
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-pink-700 mb-4">Human Collaboration</p>
+                    <h3 class="text-2xl font-black mb-4">Operator Co-Pilot</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">VisionDefect pairs anomaly scoring with explainable overlays so line operators can validate, override, and annotate edge-cases quickly.</p>
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-black">Feedback loop to retraining queue</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 7: Case Snapshot -->
+        <section class="mb-40 fade-up bg-white border border-slate-100 rounded-[2.5rem] p-14">
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-pink-800 mb-5">Case Snapshot</p>
+                    <h2 class="text-4xl font-black leading-tight mb-8">Aluminum Casting Line<br><span class="text-pink-800">Pilot Outcome</span></h2>
+                    <p class="text-slate-500 leading-relaxed mb-8">After a 6-week pilot, scrap events declined by 21.8% and manual reinspection cycles dropped from 14 minutes to 4 minutes per lot. The largest impact came from early micro-crack alerts in cooling channel housings.</p>
+                    <div class="grid grid-cols-3 gap-5 text-center">
+                        <div class="p-4 rounded-2xl bg-slate-50"><p class="text-2xl font-black">-21.8%</p><p class="text-[10px] uppercase tracking-widest text-slate-400 font-black">Scrap</p></div>
+                        <div class="p-4 rounded-2xl bg-slate-50"><p class="text-2xl font-black">3.5x</p><p class="text-[10px] uppercase tracking-widest text-slate-400 font-black">Inspection Speed</p></div>
+                        <div class="p-4 rounded-2xl bg-slate-50"><p class="text-2xl font-black">97.9%</p><p class="text-[10px] uppercase tracking-widest text-slate-400 font-black">Recall</p></div>
+                    </div>
+                </div>
+                <div class="premium-card p-10 bg-slate-900 text-white border-none">
+                    <h3 class="text-xl font-black mb-6">Deployment Stack</h3>
+                    <div class="space-y-5 text-sm text-slate-300">
+                        <p><span class="text-pink-400 font-bold">Capture:</span> 3 synchronized line cameras at 4K downsampled to tiled patches.</p>
+                        <p><span class="text-pink-400 font-bold">Inference:</span> Jetson edge cluster with batched INT8 runtime.</p>
+                        <p><span class="text-pink-400 font-bold">Feedback:</span> Operator console with anomaly heatmap and one-click defect taxonomy tagging.</p>
+                        <p><span class="text-pink-400 font-bold">Governance:</span> Weekly model review panel with precision drift audit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION 8: FAQ -->
+        <section class="fade-up">
+            <h2 class="text-4xl font-black mb-16 text-center">Frequently Asked <span class="text-pink-800">Questions</span></h2>
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <details class="premium-card p-8">
+                    <summary class="font-black cursor-pointer">Does VisionDefect require defect labels?</summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">No. The default pipeline learns from normal samples and detects anomalies as statistical deviations. Optional labels can improve triage and reporting.</p>
+                </details>
+                <details class="premium-card p-8">
+                    <summary class="font-black cursor-pointer">Can this run fully offline inside a factory network?</summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">Yes. Capture, inference, storage, and dashboard components can operate in an isolated on-prem environment with no external dependencies.</p>
+                </details>
+                <details class="premium-card p-8">
+                    <summary class="font-black cursor-pointer">How often is retraining recommended?</summary>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">For stable lines, monthly refresh is typical. For volatile suppliers or material changes, we recommend weekly mini-finetuning with a drift-triggered schedule.</p>
+                </details>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-slate-900 py-32 text-white">
-        <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center opacity-40">
-            <p class="text-[10px] font-black uppercase tracking-[0.4em]">&copy; 2026 VisionDefect Research Lab.</p>
-            <div class="flex space-x-8 mt-8 md:mt-0 uppercase text-[9px] font-black tracking-widest">
-                <a href="#" class="hover:text-pink-500">Security</a>
-                <a href="#" class="hover:text-pink-500">Privacy</a>
-                <a href="#" class="hover:text-pink-500">Contact</a>
+    <footer class="bg-gray-900 text-white mt-24">
+        <div class="max-w-7xl mx-auto px-8 py-16 grid md:grid-cols-2 xl:grid-cols-4 gap-12 border-b border-gray-700">
+            <div>
+                <h3 class="text-2xl font-black tracking-tight mb-4">VisionDefect</h3>
+                <p class="text-sm text-gray-200 leading-relaxed mb-4">Industrial anomaly intelligence platform for high-precision quality control at scale.</p>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-pink-300 font-black">Research-First Engineering</p>
             </div>
+            <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] font-black text-pink-300 mb-5">Navigation</h4>
+                <ul class="space-y-3 text-sm text-gray-100">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="dataset.html" class="hover:text-white transition">Dataset</a></li>
+                    <li><a href="architectures.html" class="hover:text-white transition">Architectures</a></li>
+                    <li><a href="results.html" class="hover:text-white transition">Results</a></li>
+                    <li><a href="references.html" class="hover:text-white transition">References</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] font-black text-pink-300 mb-5">Resources</h4>
+                <ul class="space-y-3 text-sm text-gray-100">
+                    <li>Benchmark Reports</li>
+                    <li>Model Cards</li>
+                    <li>Deployment Notes</li>
+                    <li>Compliance Matrix</li>
+                    <li>Publication Archive</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] font-black text-pink-300 mb-5">Contact</h4>
+                <p class="text-sm text-gray-100 mb-3">VisionDefect Research Lab<br>Seattle, WA</p>
+                <p class="text-sm text-gray-200">Email: research@visiondefect.ai</p>
+                <p class="text-sm text-gray-200">Tel: +1 (206) 555-0188</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-200">
+            <p>&copy; 2026 VisionDefect Research Lab. All rights reserved.</p>
+            <p class="uppercase tracking-[0.2em]">Built for Responsible Industrial AI</p>
         </div>
     </footer>
 
     <script>
-        const ctx = document.getElementById('methodologyChart').getContext('2d');
+        const ctx = document.getElementById('pipelineChart').getContext('2d');
         new Chart(ctx, {
             type: 'line',
             data: {
-                labels: ['Input', 'Normalization', 'Encoding', 'Refinement', 'Output'],
+                labels: ['Input', 'Backbone', 'Embedding', 'Normalizing Flow', 'Anomaly Map'],
                 datasets: [{
-                    label: 'Precision Flow',
-                    data: [0.65, 0.82, 0.94, 0.98, 0.994],
+                    label: 'Information Density',
+                    data: [100, 85, 45, 65, 15],
                     borderColor: '#9d174d',
                     backgroundColor: 'rgba(157, 23, 77, 0.1)',
                     fill: true,
@@ -202,6 +306,13 @@
                 scales: { y: { display: false }, x: { grid: { display: false } } }
             }
         });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('in');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
     </script>
 </body>
 </html>
